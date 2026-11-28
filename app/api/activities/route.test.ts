@@ -41,8 +41,8 @@ describe("API /api/activities", () => {
     });
 
     const mockActivities: any[] = [
-      { id: 1, type: "Run", name: "Run 1" },
-      { id: 2, type: "Ride", name: "Ride 1" }, // Should be filtered
+      { id: "1", type: "Run", name: "Run 1" },
+      { id: "2", type: "Ride", name: "Ride 1" }, // Should be filtered
     ];
     vi.mocked(stravaService.getRecentActivities).mockResolvedValue(
       mockActivities,

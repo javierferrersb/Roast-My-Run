@@ -9,10 +9,10 @@ import { StravaActivity } from "@/types/strava";
 interface HeroSectionProps {
   onStravaLogin: () => void;
   activities?: StravaActivity[];
-  selectedActivityId?: number | null;
+  selectedActivityId?: string | null;
   isLoadingActivities?: boolean;
   isRoasting?: boolean;
-  onSelectActivity?: (id: number) => void;
+  onSelectActivity?: (id: string) => void;
   onRoast?: () => void;
   roast?: string | null;
   isLoading?: boolean;

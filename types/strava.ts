@@ -1,5 +1,7 @@
 export interface StravaActivity {
-  id: number;
+  // Strava's id_str. Activity IDs can exceed Number.MAX_SAFE_INTEGER, so never
+  // handle them as numbers.
+  id: string;
   name: string;
   distance: number;
   moving_time: number;

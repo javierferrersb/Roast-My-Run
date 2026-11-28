@@ -37,13 +37,13 @@ describe("HeroSection", () => {
   });
 
   it("renders activity selector when signed in (activities present)", () => {
-    const activities: any[] = [{ id: 1, name: "Run" }];
+    const activities: any[] = [{ id: "1", name: "Run" }];
     render(<HeroSection onStravaLogin={() => {}} activities={activities} />);
     expect(screen.getByTestId("activity-selector")).toBeInTheDocument();
   });
 
   it("renders result display when roast is present", () => {
-    const activities: any[] = [{ id: 1, name: "Run" }];
+    const activities: any[] = [{ id: "1", name: "Run" }];
     render(
       <HeroSection
         onStravaLogin={() => {}}

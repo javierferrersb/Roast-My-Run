@@ -175,7 +175,8 @@ describe("stravaService", () => {
     it("should return activities on success", async () => {
       const mockActivities = [
         {
-          id: 1,
+          id: 9007199254740993,
+          id_str: "9007199254740993",
           name: "Run 1",
           distance: 1000,
           moving_time: 300,
@@ -196,7 +197,7 @@ describe("stravaService", () => {
       const result = await getRecentActivities("token", 5);
       expect(result).toHaveLength(1);
       expect(result[0]).toEqual({
-        id: 1,
+        id: "9007199254740993",
         name: "Run 1",
         distance: 1000,
         moving_time: 300,
