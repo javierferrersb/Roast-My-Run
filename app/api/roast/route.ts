@@ -73,6 +73,9 @@ export async function POST(request: NextRequest) {
     );
 
     if (!stravaResponse.ok) {
+      console.error(
+        `[roast] Strava returned ${stravaResponse.status} for activity ${activityId}`,
+      );
       return NextResponse.json(
         { error: "Failed to fetch activity from Strava" },
         { status: 500 },
@@ -152,6 +155,7 @@ Heart Rate: ${average_heartrate ? average_heartrate.toFixed(0) + " bpm" : "N/A"}
       );
     }
 
+    console.error("[roast] Failed to roast activity:", error);
     return NextResponse.json(
       { error: "Internal server error" },
       { status: 500 },
