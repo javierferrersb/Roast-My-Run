@@ -49,9 +49,10 @@ export async function POST(request: NextRequest) {
     const body = await request.json();
     const { activityId, locale = "en" } = body;
 
-    if (!activityId || typeof activityId !== "number") {
+    // Activity IDs are 64-bit, so they arrive as numeric strings (Strava's id_str).
+    if (typeof activityId !== "string" || !/^\d+$/.test(activityId)) {
       return NextResponse.json(
-        { error: "activityId must be a valid number" },
+        { error: "activityId must be a numeric string" },
         { status: 400 },
       );
     }

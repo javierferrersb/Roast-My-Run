@@ -139,7 +139,7 @@ export async function getRecentActivities(
 
     const activities: StravaActivity[] = activitiesData.map(
       (activity: any) => ({
-        id: activity.id,
+        id: activity.id_str ?? String(activity.id),
         name: activity.name,
         distance: activity.distance,
         moving_time: activity.moving_time,

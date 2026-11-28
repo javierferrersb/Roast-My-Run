@@ -17,7 +17,7 @@ export default function Home() {
   const [isLoadingActivities, setIsLoadingActivities] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [activities, setActivities] = useState<StravaActivity[]>([]);
-  const [selectedActivityId, setSelectedActivityId] = useState<number | null>(
+  const [selectedActivityId, setSelectedActivityId] = useState<string | null>(
     null,
   );
   const [copied, setCopied] = useState(false);

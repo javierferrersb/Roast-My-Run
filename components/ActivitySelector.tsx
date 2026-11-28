@@ -3,11 +3,11 @@
 import { useTranslations } from "next-intl";
 
 interface ActivitySelectorProps {
-  activities: Array<{ id: number; name: string; distance: number }>;
-  selectedActivityId: number | null;
+  activities: Array<{ id: string; name: string; distance: number }>;
+  selectedActivityId: string | null;
   isLoadingActivities: boolean;
   isRoasting: boolean;
-  onSelectActivity: (id: number) => void;
+  onSelectActivity: (id: string) => void;
   onRoast: () => void;
 }
 
@@ -34,7 +34,7 @@ export function ActivitySelector({
           </label>
           <select
             value={selectedActivityId || ""}
-            onChange={(e) => onSelectActivity(Number(e.target.value))}
+            onChange={(e) => onSelectActivity(e.target.value)}
             disabled={isLoadingActivities}
             className="w-full border-3 border-black bg-white px-3 py-2 font-mono text-sm text-black focus:bg-red-100 focus:outline-none disabled:opacity-50 sm:px-4 sm:py-3"
           >
