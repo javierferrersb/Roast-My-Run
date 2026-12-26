@@ -10,6 +10,7 @@
     "lint": "next lint",
     "test": "vitest",
     "test:e2e": "playwright test",
+    "verify": "tsc --noEmit && vitest run && next build && playwright test",
     "prepare": "husky"
   },
   "dependencies": {
@@ -24,7 +25,7 @@
     "tailwindcss": "^4.1.18"
   },
   "devDependencies": {
-    "@playwright/test": "^1.57.0",
+    "@playwright/test": "^1.66.1",
     "@testing-library/jest-dom": "^6.9.1",
     "@testing-library/react": "^16.3.1",
     "@types/node": "^20.0.0",
