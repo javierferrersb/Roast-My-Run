@@ -1,2 +1,6 @@
-onlyBuiltDependencies:
-  - unrs-resolver
+# Packages that may run a script during install. The others work without theirs.
+allowBuilds:
+  unrs-resolver: true
+  "@parcel/watcher": false
+  "@swc/core": false
+  esbuild: false
